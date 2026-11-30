@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programs | NOVA FITNESS</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script>
+</head>
+<body class="bg-nova-offwhite text-nova-charcoal font-body antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 py-6 px-6 md:px-12 flex justify-between items-center bg-nova-graphite text-nova-offwhite" id="navbar">
+        <a href="index.html" class="font-display text-2xl tracking-widest uppercase font-semibold">NOVA</a>
+        <div class="hidden md:flex gap-8 items-center text-sm tracking-widest uppercase">
+            <a href="index.html" class="hover:text-nova-taupe transition-colors">Home</a>
+            <a href="about.html" class="hover:text-nova-taupe transition-colors">About</a>
+            <a href="programs.html" class="text-nova-taupe">Programs</a>
+            <a href="membership.html" class="hover:text-nova-taupe transition-colors">Membership</a>
+            <a href="contact.html" class="hover:text-nova-taupe transition-colors">Contact</a>
+            <a href="contact.html" class="border border-nova-offwhite px-6 py-2 hover:bg-nova-offwhite hover:text-nova-charcoal transition-all">Start Journey</a>
+        </div>
+        <button class="md:hidden flex flex-col gap-1.5 z-50" id="mobile-menu-btn">
+            <span class="block w-6 h-0.5 bg-nova-offwhite transition-transform"></span>
+            <span class="block w-6 h-0.5 bg-nova-offwhite transition-transform"></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-nova-graphite z-40 flex flex-col items-center justify-center gap-8 translate-x-full transition-transform duration-500 text-nova-offwhite">
+        <a href="index.html" class="font-display text-4xl uppercase tracking-wider hover:text-nova-taupe">Home</a>
+        <a href="about.html" class="font-display text-4xl uppercase tracking-wider hover:text-nova-taupe">About</a>
+        <a href="programs.html" class="font-display text-4xl uppercase tracking-wider hover:text-nova-taupe">Programs</a>
+        <a href="membership.html" class="font-display text-4xl uppercase tracking-wider hover:text-nova-taupe">Membership</a>
+        <a href="contact.html" class="font-display text-4xl uppercase tracking-wider hover:text-nova-taupe">Contact</a>
+    </div>
+
+    <main class="opacity-0 pt-32 bg-nova-offwhite min-h-screen text-nova-charcoal" id="main-content">
+        
+        <!-- Header -->
+        <header class="py-20 px-6 md:px-12 max-w-7xl mx-auto text-center gsap-fade-up">
+            <h1 class="font-display text-5xl md:text-7xl uppercase tracking-tight mb-8">Training Disciplines</h1>
+            <p class="text-nova-charcoal/70 text-xl font-light max-w-3xl mx-auto leading-relaxed">
+                Expertly designed programs for every goal. Built on science, driven by results. Select your path below.
+            </p>
+        </header>
+
+        <!-- Programs List -->
+        <section class="pb-32 px-6 md:px-12 max-w-7xl mx-auto" id="all-programs-container">
+            <!-- Injected via JS -->
+        </section>
+
+        <!-- Footer -->
+        <footer id="global-footer" class="bg-nova-graphite text-nova-offwhite pt-20 pb-10 px-6 md:px-12 border-t border-nova-taupe/20"></footer>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('all-programs-container');
+            if(container) {
+                let html = '';
+                novaData.programs.forEach((prog, index) => {
+                    const isEven = index % 2 === 0;
+                    html += \`
+                        <div class="flex flex-col \${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} gap-12 md:gap-20 items-center mb-32 gsap-fade-up" id="\${prog.id}">
+                            <div class="w-full md:w-1/2 relative h-[500px] overflow-hidden group">
+                                <img src="\${prog.image}" alt="\${prog.title}" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-nova-graphite/20"></div>
+                            </div>
+                            <div class="w-full md:w-1/2">
+                                <span class="text-nova-taupe text-sm tracking-widest uppercase mb-4 block">\${prog.goal}</span>
+                                <h2 class="font-display text-4xl md:text-5xl uppercase tracking-wide mb-6">\${prog.title}</h2>
+                                <p class="text-nova-offwhite/80 font-light text-lg mb-8 leading-relaxed">\${prog.description}</p>
+                                
+                                <div class="flex gap-6 mb-8 border-y border-nova-taupe/30 py-4">
+                                    <div>
+                                        <span class="block text-xs text-nova-taupe tracking-wider uppercase mb-1">Level</span>
+                                        <span class="font-medium">\${prog.level}</span>
+                                    </div>
+                                </div>
+                                
+                                <a href="contact.html?program=\${prog.id}" class="inline-block border border-nova-offwhite px-8 py-3 tracking-widest uppercase text-sm hover:bg-nova-offwhite hover:text-nova-charcoal transition-colors">Book a Session</a>
+                            </div>
+                        </div>
+                    \`;
+                });
+                container.innerHTML = html;
+            }
+        });
+    </script>
+</body>
+</html>
