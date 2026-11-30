@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA FITNESS | Premium Gym in Jaipur</title>
+    <meta name="description" content="Nova Fitness is a modern, premium fitness center in Jaipur. Build Strength. Build Confidence.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Lenis for Smooth Scrolling -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script>
+</head>
+<body class="bg-nova-offwhite text-nova-charcoal font-body antialiased overflow-x-hidden">
+
+    <!-- Cinematic Intro -->
+    <div id="intro-sequence" class="fixed inset-0 z-[100] bg-nova-graphite flex flex-col items-center justify-center text-nova-offwhite overflow-hidden">
+        <video id="intro-video" class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-overlay" autoplay muted loop playsinline>
+            <!-- Placeholder for real gym footage -->
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-man-training-with-weights-in-the-gym-14522-large.mp4" type="video/mp4">
+        </video>
+        <div class="relative z-10 flex flex-col items-center">
+            <h1 class="font-display text-5xl md:text-8xl tracking-widest uppercase overflow-hidden">
+                <span class="block translate-y-full intro-text">NOVA</span>
+            </h1>
+            <h1 class="font-display text-5xl md:text-8xl tracking-widest uppercase overflow-hidden mt-2">
+                <span class="block translate-y-full intro-text text-nova-taupe">FITNESS</span>
+            </h1>
+        </div>
+        <button id="skip-intro" class="absolute bottom-10 text-sm tracking-widest uppercase opacity-0 transition-opacity duration-500 hover:text-nova-taupe">
+            Enter Nova
+        </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 py-6 px-6 md:px-12 flex justify-between items-center mix-blend-difference text-nova-offwhite" id="navbar">
+        <a href="index.html" class="flex items-center">
+            <!-- Replace with the provided Nova logo image -->
+            <img src="assets/nova-logo.png" alt="NOVA FITNESS" class="h-8 md:h-10" onerror="this.outerHTML='<span class=\\'font-display text-2xl tracking-widest uppercase font-semibold\\'>NOVA</span>'">
+        </a>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex gap-8 items-center text-sm tracking-widest uppercase">
+            <a href="index.html" class="hover:text-nova-taupe transition-colors">Home</a>
+            <a href="about.html" class="hover:text-nova-taupe transition-colors">About</a>
+            <a href="programs.html" class="hover:text-nova-taupe transition-colors">Programs</a>
+            <a href="membership.html" class="hover:text-nova-taupe transition-colors">Membership</a>
+            <a href="contact.html" class="hover:text-nova-taupe transition-colors">Contact</a>
+            <a href="contact.html" class="border border-nova-offwhite px-6 py-2 hover:bg-nova-offwhite hover:text-nova-charcoal transition-all">Start Journey</a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="md:hidden flex flex-col gap-1.5 z-50" id="mobile-menu-btn">
+            <span class="block w-6 h-0.5 bg-nova-offwhite transition-transform"></span>
+            <span class="block w-6 h-0.5 bg-nova-offwhite transition-transform"></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-nova-graphite z-40 flex flex-col items-center justify-center gap-8 translate-x-full transition-transform duration-500 text-nova-offwhite">
+        <a href="index.html" class="font-display text-4xl uppercase tracking-wider hover:text-nova-taupe">Home</a>
+        <a href="about.html" class="font-display text-4xl uppercase tracking-wider hover:text-nova-taupe">About</a>
+        <a href="programs.html" class="font-display text-4xl uppercase tracking-wider hover:text-nova-taupe">Programs</a>
+        <a href="membership.html" class="font-display text-4xl uppercase tracking-wider hover:text-nova-taupe">Membership</a>
+        <a href="contact.html" class="font-display text-4xl uppercase tracking-wider hover:text-nova-taupe">Contact</a>
+    </div>
+
+    <main class="opacity-0" id="main-content">
+        <!-- Hero Section -->
+        <section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-nova-graphite">
+                <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=2069&auto=format&fit=crop" alt="Nova Fitness Gym Floor" class="w-full h-full object-cover opacity-60 scale-105" id="hero-img">
+            </div>
+            <div class="relative z-10 text-center px-4 max-w-5xl mx-auto flex flex-col items-center pt-20">
+                <h1 class="font-display text-5xl md:text-7xl lg:text-8xl text-nova-offwhite uppercase tracking-tight leading-[0.9] mb-6 animate-slide-up" style="opacity: 0;">
+                    Your Strongest Version <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-nova-offwhite to-nova-taupe">Starts Here.</span>
+                </h1>
+                <p class="text-nova-beige text-lg md:text-xl font-light max-w-2xl mx-auto mb-10 tracking-wide animate-slide-up" style="opacity: 0; animation-delay: 0.2s;">
+                    Train with purpose. Move with confidence. Build a stronger version of yourself at Jaipur's premium fitness destination.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 animate-slide-up" style="opacity: 0; animation-delay: 0.4s;">
+                    <a href="contact.html" class="bg-nova-offwhite text-nova-graphite px-8 py-4 font-semibold tracking-widest uppercase text-sm hover:bg-nova-taupe transition-colors">Start Your Journey</a>
+                    <a href="about.html" class="border border-nova-offwhite text-nova-offwhite px-8 py-4 font-semibold tracking-widest uppercase text-sm hover:bg-white/10 transition-colors">Explore Nova</a>
+                </div>
+            </div>
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-nova-offwhite/50 text-sm tracking-widest uppercase flex flex-col items-center gap-2 animate-pulse">
+                <span>Scroll</span>
+                <div class="w-[1px] h-12 bg-nova-offwhite/30"></div>
+            </div>
+        </section>
+
+        <!-- Why Nova Section -->
+        <section class="py-24 md:py-32 px-6 md:px-12 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 items-center">
+                <div class="gsap-fade-up">
+                    <h2 class="font-display text-4xl md:text-6xl uppercase tracking-tight mb-8">Not Just A Gym.<br>A Standard.</h2>
+                    <p class="text-nova-charcoal/80 text-lg font-light leading-relaxed mb-6">
+                        Nova Fitness redefines the training experience in Jaipur. We combine world-class equipment, elite coaching, and a premium environment to help you achieve sustainable results.
+                    </p>
+                    <p class="text-nova-charcoal/80 text-lg font-light leading-relaxed mb-10">
+                        Whether you are an athlete, a beginner, or someone looking to reclaim their health, our space is designed for focus, discipline, and transformation.
+                    </p>
+                    <a href="about.html" class="inline-block border-b-2 border-nova-charcoal pb-1 font-semibold tracking-widest uppercase text-sm hover:text-nova-taupe hover:border-nova-taupe transition-colors">Discover Our Philosophy</a>
+                </div>
+                <div class="relative h-[600px] w-full gsap-reveal">
+                    <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=1470&auto=format&fit=crop" alt="Premium Training Environment" class="w-full h-full object-cover">
+                    <div class="absolute -bottom-8 -left-8 w-48 h-48 bg-nova-beige -z-10"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programs Preview -->
+        <section class="py-24 bg-nova-beige text-nova-charcoal px-6 md:px-12">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gsap-fade-up">
+                    <div>
+                        <h2 class="font-display text-4xl md:text-6xl uppercase tracking-tight mb-4">Training Disciplines</h2>
+                        <p class="text-nova-charcoal/70 font-light max-w-md">Expertly designed programs for every goal. Built on science, driven by results.</p>
+                    </div>
+                    <a href="programs.html" class="hidden md:inline-block border border-nova-charcoal text-nova-charcoal px-8 py-3 tracking-widest uppercase text-sm hover:bg-nova-charcoal hover:text-nova-offwhite transition-colors mt-6 md:mt-0">View All Programs</a>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="programs-container">
+                    <!-- Populated by JS -->
+                </div>
+                
+                <div class="mt-12 text-center md:hidden">
+                    <a href="programs.html" class="inline-block border border-nova-taupe text-nova-taupe px-8 py-3 tracking-widest uppercase text-sm hover:bg-nova-taupe hover:text-nova-graphite transition-colors">View All Programs</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Facilities -->
+        <section class="py-24 px-6 md:px-12 overflow-hidden bg-nova-beige">
+            <div class="max-w-7xl mx-auto text-center mb-16 gsap-fade-up">
+                <h2 class="font-display text-4xl md:text-6xl uppercase tracking-tight text-nova-charcoal">The Environment</h2>
+            </div>
+            
+            <div class="flex flex-nowrap gap-6 overflow-x-auto pb-8 snap-x hide-scrollbar" id="facilities-scroll">
+                <div class="w-[85vw] md:w-[60vw] shrink-0 snap-center relative group overflow-hidden cursor-pointer h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1596357395217-80de13130e92?q=80&w=1471&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Strength Zone">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-8 left-8 text-white">
+                        <h3 class="font-display text-3xl uppercase tracking-wide">Strength Zone</h3>
+                    </div>
+                </div>
+                <div class="w-[85vw] md:w-[60vw] shrink-0 snap-center relative group overflow-hidden cursor-pointer h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Functional Area">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-8 left-8 text-white">
+                        <h3 class="font-display text-3xl uppercase tracking-wide">Functional Area</h3>
+                    </div>
+                </div>
+                <div class="w-[85vw] md:w-[60vw] shrink-0 snap-center relative group overflow-hidden cursor-pointer h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?q=80&w=1374&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Recovery & Locker">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-8 left-8 text-white">
+                        <h3 class="font-display text-3xl uppercase tracking-wide">Premium Amenities</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trainers -->
+        <section class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+            <div class="text-center mb-16 gsap-fade-up">
+                <h2 class="font-display text-4xl md:text-6xl uppercase tracking-tight text-nova-charcoal">Elite Coaching</h2>
+                <p class="text-nova-taupe font-light mt-4">Train with industry experts dedicated to your success.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="trainers-container">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-24 px-6 md:px-12 bg-nova-offwhite text-nova-charcoal overflow-hidden">
+            <div class="max-w-7xl mx-auto text-center mb-16 gsap-fade-up">
+                <h2 class="font-display text-4xl md:text-6xl uppercase tracking-tight">The Standard</h2>
+                <p class="text-nova-charcoal/70 font-light mt-4">Don't just take our word for it.</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto relative h-[300px]" id="testimonials-container">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="py-32 px-6 md:px-12 bg-nova-beige text-nova-charcoal text-center relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover" alt="Background">
+            </div>
+            <div class="relative z-10 max-w-4xl mx-auto gsap-fade-up">
+                <h2 class="font-display text-5xl md:text-7xl uppercase tracking-tight mb-6">Ready To Become Stronger?</h2>
+                <p class="text-nova-charcoal/70 text-xl font-light mb-12">Your next chapter starts here. Join the most exclusive fitness community in Jaipur.</p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                    <a href="contact.html" class="bg-nova-charcoal text-nova-offwhite px-10 py-5 font-semibold tracking-widest uppercase text-sm hover:bg-nova-graphite transition-colors">Start Your Journey</a>
+                    <a href="contact.html" class="border border-nova-charcoal text-nova-charcoal px-10 py-5 font-semibold tracking-widest uppercase text-sm hover:bg-nova-charcoal hover:text-nova-offwhite transition-colors">Book A Free Trial</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cinematic Gym Tour -->
+        <section class="py-32 px-6 md:px-12 bg-nova-offwhite" id="gym-tour">
+            <div class="max-w-7xl mx-auto text-center mb-16 gsap-fade-up">
+                <h2 class="font-display text-4xl md:text-6xl uppercase tracking-tight text-nova-charcoal">The Tour</h2>
+                <p class="text-nova-charcoal/70 font-light mt-4">Experience the standard.</p>
+            </div>
+            
+            <div class="relative w-full h-[70vh] max-w-[1400px] mx-auto overflow-hidden rounded-sm tour-container shadow-2xl">
+                <!-- GSAP animates this sequence on scroll -->
+                <div class="absolute inset-0 w-full h-full tour-panel" style="z-index: 3;">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover">
+                    <div class="absolute bottom-10 left-10 text-white"><h3 class="font-display text-4xl uppercase">The Entrance</h3></div>
+                </div>
+                <div class="absolute inset-0 w-full h-full tour-panel" style="z-index: 2;">
+                    <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover">
+                    <div class="absolute bottom-10 left-10 text-white"><h3 class="font-display text-4xl uppercase">Training Floor</h3></div>
+                </div>
+                <div class="absolute inset-0 w-full h-full tour-panel" style="z-index: 1;">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1470&auto=format&fit=crop" class="w-full h-full object-cover">
+                    <div class="absolute bottom-10 left-10 text-white"><h3 class="font-display text-4xl uppercase">Recovery Zone</h3></div>
+                </div>
+            </div>
+            <div class="text-center mt-12 text-nova-charcoal/50 text-sm tracking-widest uppercase animate-pulse">Scroll to explore</div>
+        </section>
+
+        <!-- Footer will be injected by JS -->
+        <footer id="global-footer" class="bg-nova-beige text-nova-charcoal pt-20 pb-10 px-6 md:px-12">
+            <!-- Content built in JS -->
+        </footer>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>
